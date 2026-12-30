@@ -27,6 +27,14 @@ deploy target picked yet.
 - The `quality` GitHub Actions workflow on
   `https://github.com/JSBaxter/cytometer`, running `pnpm run check`
   on every push to `main` and on every PR.
+- The `cell-build` GitHub Actions workflow, which runs the
+  post-merge cycle (ceremonies, then the next queued task) after
+  every merged PR.
+- The `template-sync` GitHub Actions workflow: weekly (Mondays
+  06:00 UTC) and on manual dispatch, it calls the reusable sync in
+  `JSBaxter/harness` to open a `copier update` PR against
+  stem-cell. Needs the "Allow GitHub Actions to create and approve
+  pull requests" repo setting on.
 - A Husky pre-commit hook (`.husky/pre-commit`) running
   `pnpm run check` locally on every commit attempt.
 
